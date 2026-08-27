@@ -1,0 +1,54 @@
+<main class="container py-4 chat-container">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="h3 mb-4">Live Chat</h1>
+
+      <form
+        class="d-flex gap-2"
+        (ngSubmit)="sendMessage()"
+        
+      >
+        <label class="visually-hidden" for="messageContent">
+          New message
+        </label>
+
+        <input
+          id="messageContent"
+          name="messageContent"
+          class="form-control"
+          type="text"
+          placeholder="Type a message"
+          autocomplete="off"
+          required
+          [(ngModel)]="messageContent"
+        />
+
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="!messageContent.trim()"
+        >
+          Send
+        </button>
+      </form>
+
+      <h2 class="h5 mt-4">Messages</h2>
+
+      <p
+        *ngIf="messages.length === 0"
+        class="text-secondary"
+      >
+        No messages yet.
+      </p>
+
+      <ul class="list-group" aria-live="polite">
+        <li
+          class="list-group-item"
+          *ngFor="let message of messages"
+        >
+          {{ message }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</main>

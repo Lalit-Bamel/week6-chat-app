@@ -1,0 +1,7 @@
+.chat-container {
+  max-width: 750px;
+}
+
+.list-group-item {
+  overflow-wrap: anywhere;
+}
